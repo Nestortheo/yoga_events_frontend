@@ -37,7 +37,7 @@ export default function EventForm({ event }: EventFormProps) {
         const token = localStorage.getItem("token");
         try {
             const response = await fetch(
-                `http://localhost:3002/api/events/${event.id}`,
+                `${process.env.NEXT_PUBLIC_API_URL}/api/events/${event.id}`,
                 {
                     method: "PATCH",
                    headers: {

@@ -24,7 +24,7 @@ export default function AdminLoginPage(){
         });
 
         const response = await fetch(
-            "http://localhost:3002/api/admin/login",
+            `${process.env.NEXT_PUBLIC_API_URL}/api/admin/login`,
             {
                 method: "POST",
                 headers: {

@@ -6,6 +6,7 @@ import dotenv from "dotenv";
 import jwt from "jsonwebtoken"
 
 dotenv.config();
+console.log("CONTACT:", process.env.CONTACT_RECEIVER_EMAIL);
 //console.log("ADMIN_USERNAME:", process.env.ADMIN_USERNAME);
 //console.log("ADMIN_PASSWORD:", process.env.ADMIN_PASSWORD);
 
@@ -129,6 +130,55 @@ app.get("/api/events/:id", async(req, res) => {
     res.json(result.rows[0]);
 })
 
+//POST for Contact page
+app.post("/api/contact", async (req, res) => {
+    try {
+        const { name, email, subject, message } = req.body;
+
+        console.log(
+    "CONTACT_RECEIVER_EMAIL:",
+    JSON.stringify(process.env.CONTACT_RECEIVER_EMAIL)
+);
+
+        const { data, error } = await resend.emails.send({
+            from: "Gauri & Sankalpananda <onboarding@resend.dev>",
+            to: [process.env.CONTACT_RECEIVER_EMAIL!],
+            replyTo: email,
+            subject: subject || "New contact form message",
+            text: `
+                Name: ${name}
+                Email: ${email}
+
+                Message:
+                ${message}
+            `,
+        });
+
+        if (error) {
+            console.error("Resend error:", error);
+
+            res.status(500).json({
+                message: "Failed to send email."
+            });
+
+            return;
+        }
+
+        console.log("Email sent:", data);
+
+        res.status(200).json({
+            message: "Message sent successfully."
+        });
+
+    } catch (error) {
+        console.error("Contact API error:", error);
+
+        res.status(500).json({
+            message: "Something went wrong."
+        });
+    }
+});
+//EMAIL for specific event 
 app.post("/api/event-interests", async(req, res) => {
     const {event_id, name, email, phone, message} = req.body;
 

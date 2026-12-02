@@ -24,7 +24,7 @@ export default function Events(){
                 setLoading(true);
                 setError(null);
 
-                const response = await fetch("http://localhost:3002/api/events")
+                const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/events`)
                 if(!response.ok){
                     throw new Error(`HTTP error: ${response.status}`)
                 }

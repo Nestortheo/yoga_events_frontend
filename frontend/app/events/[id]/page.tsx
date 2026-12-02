@@ -10,7 +10,7 @@ export default async function EventDetailsPage(
     console.log(eventId)
 
     const response = await fetch(
-        `http://localhost:3002/api/events/${eventId}`,
+        `${process.env.NEXT_PUBLIC_API_URL}/api/events/${eventId}`,
         {cache : "no-store"}
     );
 
