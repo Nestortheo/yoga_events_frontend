@@ -11,6 +11,8 @@ dotenv.config();
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+const PORT = Number(process.env.PORT) || 3002;
+
 const app = express();
 app.use(express.json());
 app.use(cors());
@@ -308,6 +310,11 @@ app.get("/api/admin/verify", authenticateAdmin, (req,res) => {
     res.json({ authenticated: true})
 })
 
+/*
 app.listen(3002, () => {
     console.log("Backend running on http://localhost:3002");
+});
+*/
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Server running on port ${PORT}`);
 });
