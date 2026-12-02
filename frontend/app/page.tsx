@@ -10,9 +10,6 @@ export default function Home() {
       <div className="max-w-6xl mx-auto flex flex-col gap-12 ">   
         <AboutPreview />
         <MusicPreview />
-        <h2>
-         
-        </h2>
       </div>
     </div>
   );

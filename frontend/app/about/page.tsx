@@ -71,38 +71,38 @@ export default function AboutPage() {
             </p>
 
             <div className="pt-2 flex flex-wrap gap-4 justify-center lg:justify-start">
-            <Link
-                href="/music"
-                className="
-                px-6 py-3
-                rounded-full
-                bg-[#8a6322]
-                text-white
-                text-sm
-                tracking-wide
-                hover:bg-[#72511a]
-                transition-colors
-                shadow-sm
-                "
-            >
-                Listen to Music
-            </Link>
+              <Link
+                  href="/music"
+                  className="
+                  px-6 py-3
+                  rounded-full
+                  bg-[#8a6322]
+                  text-white
+                  text-sm
+                  tracking-wide
+                  hover:bg-[#72511a]
+                  transition-colors
+                  shadow-sm
+                  "
+              >
+                  Listen to Music
+              </Link>
 
-            <Link
-                href="/contact"
-                className="
-                px-6 py-3
-                rounded-full
-                border border-[#b08a45]/50
-                text-amber-950
-                text-sm
-                tracking-wide
-                hover:bg-[#b08a45]/10
-                transition-colors
-                "
-            >
-                Get in Touch
-            </Link>
+              <Link
+                  href="/contact"
+                  className="
+                  px-6 py-3
+                  rounded-full
+                  border border-[#b08a45]/50
+                  text-amber-950
+                  text-sm
+                  tracking-wide
+                  hover:bg-[#b08a45]/10
+                  transition-colors
+                  "
+              >
+                  Get in Touch
+              </Link>
             </div>
         </div>
 
@@ -118,11 +118,11 @@ export default function AboutPage() {
             border border-[#b08a45]/20
         ">
             <Image
-            src="/images/aboutImage.png"
-            alt="Gauri and Sankalpananda performing kirtan"
-            fill
-            priority
-            className="object-cover object-center"
+              src="/images/aboutImage.png"
+              alt="Gauri and Sankalpananda performing kirtan"
+              fill
+              priority
+              className="object-cover object-center"
             />
         </div>
 

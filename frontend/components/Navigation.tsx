@@ -2,20 +2,31 @@
 
 import { useState } from "react"
 import Link from "next/link";
+import { useAuth } from "@/app/providers";
+import { useRouter } from "next/navigation";
 
 export default function Header(){
 
     const [menuOpen, setMenuOpen] = useState(false);
 
+    const { isAuthenticated, logout } = useAuth();
+
+    const router = useRouter()
+    
     function closeMenu(){
         setMenuOpen(false);
+    }
+
+    function handleLogout(){
+        logout();
+        router.push("/admin/login")
     }
 
     return(
         <div>
         <header className="
             fixed top-0 left-0 right-0 z-50
-            w-full
+            w-full 
             overflow-hidden
             bg-[#f8f4ea]/95
             backdrop-blur-xl
@@ -143,78 +154,93 @@ export default function Header(){
                     </div>
 
                     <div className="flex items-center gap-8">
-                    <Link
-                        href="/about"
-                        className="
-                            text-[#4a3925]
-                            hover:text-[#a07838]
-                            transition-colors
-                            duration-200
-                        "
-                    >
-                        About
-                    </Link>
+                        <Link
+                            href="/about"
+                            className="
+                                text-[#4a3925]
+                                hover:text-[#a07838]
+                                transition-colors
+                                duration-200
+                            "
+                        >
+                            About
+                        </Link>
 
-                    <a
-                        href="/#music"
-                        className="
-                            text-[#4a3925]
-                            hover:text-[#a07838]
-                            transition-colors
-                            duration-200
-                        "
-                    >
-                        Music
-                    </a>
+                        <a
+                            href="/#music"
+                            className="
+                                text-[#4a3925]
+                                hover:text-[#a07838]
+                                transition-colors
+                                duration-200
+                            "
+                        >
+                            Music
+                        </a>
 
-                    <a
-                        href="/#events"
-                        className="
-                            text-[#4a3925]
-                            hover:text-[#a07838]
-                            transition-colors
-                            duration-200
-                        "
-                    >
-                        Events
-                    </a>
+                        <a
+                            href="/events"
+                            className="
+                                text-[#4a3925]
+                                hover:text-[#a07838]
+                                transition-colors
+                                duration-200
+                            "
+                        >
+                            Events
+                        </a>
 
-                    <a
-                        href="/#media"
-                        className="
-                            text-[#4a3925]
-                            hover:text-[#a07838]
-                            transition-colors
-                            duration-200
-                        "
-                    >
-                        Media
-                    </a>
+                        <a
+                            href="/#media"
+                            className="
+                                text-[#4a3925]
+                                hover:text-[#a07838]
+                                transition-colors
+                                duration-200
+                            "
+                        >
+                            Media
+                        </a>
 
-                    <a
-                        href="/#shop"
-                        className="
-                            text-[#4a3925]
-                            hover:text-[#a07838]
-                            transition-colors
-                            duration-200
-                        "
-                    >
-                        Shop
-                    </a>
+                        <a
+                            href="/#shop"
+                            className="
+                                text-[#4a3925]
+                                hover:text-[#a07838]
+                                transition-colors
+                                duration-200
+                            "
+                        >
+                            Shop
+                        </a>
 
-                    <Link
-                        href="/contact"
-                        className="
-                            text-[#4a3925]
-                            hover:text-[#a07838]
-                            transition-colors
-                            duration-200
-                        "
-                    >
-                        Contact
-                    </Link>
-                </div>
+                        <Link
+                            href="/contact"
+                            className="
+                                text-[#4a3925]
+                                hover:text-[#a07838]
+                                transition-colors
+                                duration-200
+                            "
+                        >
+                            Contact
+                        </Link>
+
+                        {isAuthenticated && (
+                            <button 
+                                onClick={handleLogout}
+                                className="
+                                    text-[#4a3925]
+                                    hover:text-[#a07838]
+                                    transition-colors
+                                    duration-200
+                                    cursor-pointer
+                                "
+                            >
+                                Logout
+                            </button>
+                        )}
+                    </div>
 
                 </nav>
                 
